@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus România Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE  occasion-meets-reference: a game server's guidebook, loud on the cover, calm inside
+   IDEA   the city at night seen from the Nexus badge: blue light, gold windows, tricolour edge
+   PICTURE hero = drawn Los Santos skyline with searchlights and the server badge glowing over it
+   COLOUR night navy ground, Nexus blue leads, badge gold accent, tricolour hairline
+   TYPE   Saira Condensed 800 for titles, Inter for reading
+   LAYOUT top bar + left sidebar (drawer on phone) + reading column; home = skyline hero, updates, category grid */
+:root{color-scheme:dark;--bg:#060a16;--bg2:#0a1124;--panel:#0d1530;--line:rgba(140,170,255,.13);--line2:rgba(140,170,255,.24);--ink:#e8eefc;--mut:#9fb0d6;--dim:#6f80a8;--blue:#3d8bff;--blue2:#7fb2ff;--gold:#f5c04a;--red:#ef4b5b;--green:#3ddc97}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue2)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,.disp{font-family:'Saira Condensed',Impact,sans-serif;letter-spacing:-.01em;line-height:1.05}
+.top{position:sticky;top:0;z-index:30;height:62px;display:flex;align-items:center;gap:14px;padding:0 max(16px,2vw);background:rgba(6,10,22,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:linear-gradient(90deg,#002b7f 0 33.3%,#fcd116 33.3% 66.6%,#ce1126 66.6%)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:23px;white-space:nowrap}
+.brand img{width:36px;height:36px;border-radius:9px}
+.brand b{color:var(--gold);font-weight:800}
+.menu{display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line2)}
+.sbtn{margin-left:auto;margin-right:auto;display:flex;align-items:center;gap:10px;width:min(460px,46vw);height:42px;padding:0 12px;border-radius:11px;border:1px solid var(--line2);background:var(--bg2);color:var(--mut);font-size:15px}
+.sbtn kbd,.kbd{margin-left:auto;font:12px Inter;padding:2px 7px;border-radius:6px;border:1px solid var(--line2);color:var(--dim)}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:calc(100% - 62px)}
+.side{position:sticky;top:62px;height:calc(100vh - 62px);overflow-y:auto;padding:18px 12px 30px;border-right:1px solid var(--line);background:var(--bg)}
+.side h4{margin:16px 12px 8px;font:600 13px Inter;color:var(--dim)}
+.nav{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:10px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;text-align:left}
+.nav:hover{background:rgba(61,139,255,.08)}
+.nav.on{background:rgba(61,139,255,.16);box-shadow:inset 0 0 0 1px rgba(61,139,255,.55)}
+.nav svg{width:18px;height:18px;flex:none;stroke:var(--blue2);fill:none;stroke-width:2}
+.nav .ch{margin-left:auto;transition:transform .15s}
+.grp.open .ch{transform:rotate(90deg)}
+.sub{display:none;margin:2px 0 6px 21px;padding-left:12px;border-left:1px solid var(--line)}
+.grp.open .sub{display:block}
+.sub a{display:block;padding:6px 10px;border-radius:8px;color:var(--mut);font-size:14.5px;text-decoration:none}
+.sub a:hover{color:var(--ink)}
+.sub a.on{color:var(--gold);background:rgba(245,192,74,.08)}
+main{padding:0 0 60px}
+.hero{position:relative;height:clamp(440px,62vh,600px);overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(#050816,#0a1430 70%,#0b1636)}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.hin{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16px}
+.hin img{width:clamp(110px,15vw,170px);border-radius:28px;box-shadow:0 0 0 1px rgba(127,178,255,.35),0 0 40px rgba(61,139,255,.55)}
+.hin h1{margin:8px 0 0;font-size:clamp(44px,8.4vw,104px);font-weight:900;text-transform:uppercase;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.hin h1 span{display:block;font-size:.5em;color:var(--blue2);letter-spacing:.02em}
+.hin h1 b{color:var(--gold)}
+.hin p{margin:10px 0 18px;color:#cdd8f3;font-size:17px;max-width:46ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;color:var(--ink);border:1px solid var(--line2);background:rgba(10,17,36,.75)}
+.btn.pri{background:linear-gradient(180deg,#5b9dff,#2d6fe0);border-color:#5b9dff;color:#fff;box-shadow:0 8px 26px rgba(61,139,255,.35)}
+.stats{margin-top:14px;color:var(--mut);font-size:14px}
+.band{padding:34px max(4vw,16px) 0;max-width:1240px}
+.band h2{display:flex;align-items:center;gap:12px;font-size:clamp(28px,3vw,36px);margin:0 0 16px}
+.band h2 .more{margin-left:auto;font:600 14px Inter}
+.ups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.up{display:flex;gap:14px;padding:14px;border-radius:14px;background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.up:hover{border-color:rgba(61,139,255,.55)}
+.up .ic{flex:none;width:64px;height:64px;border-radius:12px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,rgba(127,178,255,.35),rgba(13,21,48,1) 70%);border:1px solid var(--line2)}
+.up .ic svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.8}
+.up small{display:block;color:var(--blue2);font-weight:600;font-size:13px}
+.up b{display:block;font-size:17px;line-height:1.3;margin:2px 0}
+.up span{color:var(--dim);font-size:13px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.cat{padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);text-decoration:none;color:var(--ink)}
+.cat:hover{border-color:var(--gold)}
+.cat svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.8}
+.cat b{display:block;margin-top:8px;font-size:17px}
+.cat span{color:var(--dim);font-size:13.5px}
+.doc{max-width:900px;padding:28px max(4vw,16px) 0}
+.crumb{color:var(--dim);font-size:14px}
+.crumb a{color:var(--blue2);text-decoration:none}
+.doc h1{font-size:clamp(36px,4.4vw,52px);margin:6px 0 4px}
+.meta{color:var(--dim);font-size:14px;margin-bottom:18px}
+.doc h2{font-size:28px;margin:30px 0 8px;color:var(--ink)}
+.doc h3{font-size:21px;margin:22px 0 6px;color:var(--blue2)}
+.doc p,.doc li{color:#d2dcf3}
+.doc ul,.doc ol{padding-left:1.3em}
+.doc code{font:14px ui-monospace,Consolas,monospace;padding:1px 6px;border-radius:6px;background:rgba(61,139,255,.12);color:#cfe0ff;overflow-wrap:anywhere}
+.note{margin:16px 0;padding:12px 16px;border-radius:12px;border:1px solid rgba(245,192,74,.4);background:rgba(245,192,74,.07)}
+.warn{border-color:rgba(239,75,91,.45);background:rgba(239,75,91,.07)}
+.scroll{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--dim);font-weight:600;font-size:13px;padding:8px 10px;border-bottom:1px solid var(--line2)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px;margin:12px 0}
+.key{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;background:var(--bg2);border:1px solid var(--line)}
+.key kbd{min-width:42px;height:38px;padding:0 8px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(#1a2850,#0f1a38);border:1px solid var(--line2);box-shadow:inset 0 -3px 0 rgba(0,0,0,.35);font:700 15px Inter;color:var(--gold);white-space:nowrap}
+.pager{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+.pager a{flex:1 1 220px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.pager a small{display:block;color:var(--dim)}
+.pager a:last-child{text-align:right}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tl time{color:var(--gold);font-weight:700;white-space:nowrap}
+.tl b{display:block}
+.tl a{text-decoration:none}
+.foot{margin-top:50px;padding:20px max(4vw,16px);border-top:1px solid var(--line);color:var(--dim);font-size:13.5px}
+.sov{position:fixed;inset:0;z-index:50;display:none;background:rgba(3,6,14,.7);backdrop-filter:blur(4px);padding:10vh 16px}
+.sov.on{display:block}
+.sbox{max-width:640px;margin:0 auto;border-radius:16px;background:var(--panel);border:1px solid var(--line2);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.sbox input{width:100%;height:56px;padding:0 18px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:17px Inter;outline:none}
+.res{max-height:55vh;overflow-y:auto;padding:6px}
+.res a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.res a.sel,.res a:hover{background:rgba(61,139,255,.14)}
+.res small{display:block;color:var(--dim);font-size:13px}
+.res mark{background:none;color:var(--gold)}
+.empty{padding:18px;color:var(--dim)}
+.shade{display:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.menu{display:grid;place-items:center}.side{position:fixed;left:0;top:62px;bottom:0;width:min(300px,86vw);z-index:40;transform:translateX(-102%);transition:transform .2s}.side.on{transform:none}.shade.on{display:block;position:fixed;inset:62px 0 0;z-index:35;background:rgba(0,0,0,.5)}.sbtn{width:auto;flex:1;margin:0}.sbtn .lbl{display:none}.brand span{display:none}}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr);gap:2px}table{font-size:13.5px}td,th{padding:7px 6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.beam{animation:sweep 9s ease-in-out infinite alternate;transform-origin:var(--o)}
+@keyframes sweep{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="menu" id="menu" aria-label="Meniu"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="#acasa"><img src="data:image/webp;base64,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" alt=""><span>NEXUS <b>Wiki</b></span></a>
+  <button class="sbtn" id="sbtn"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lbl">Caută în wiki...</span><kbd>Ctrl K</kbd></button>
+</header>
+<div class="wrap">
+  <nav class="side" id="side"></nav>
+  <div class="shade" id="shade"></div>
+  <main id="main"></main>
+</div>
+<div class="sov" id="sov"><div class="sbox"><input id="q" placeholder="Caută: job, comandă, mașină, eveniment..." autocomplete="off"><div class="res" id="res"></div></div></div>
+<script>
+{
+const LOGO = 'data:image/webp;base64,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';
+const ICONS = {
+  home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>', news:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>', job:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/>',
+  shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>', mask:'<path d="M3 8c3-2 15-2 18 0 0 7-4 11-9 11S3 15 3 8z"/><circle cx="9" cy="11" r="1.5"/><circle cx="15" cy="11" r="1.5"/>',
+  car:'<path d="M5 16 6.5 10h11L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="20" r="1.5"/><circle cx="16.5" cy="20" r="1.5"/>',
+  coin:'<circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 0 1 0 3.5h-3a1.8 1.8 0 0 0 0 3.5h4"/>', city:'<path d="M3 21V9l6-3v15M9 21V4l8 3v14M17 21v-9l4 2v7M2 21h20"/>',
+  star:'<path d="m12 3 2.7 5.6 6.2.9-4.5 4.3 1.1 6.1L12 17l-5.5 2.9 1.1-6.1L3.1 9.5l6.2-.9z"/>', cog:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+  chev:'<path d="m9 6 6 6-6 6"/>'
+};
+const ic = (n, c='') => `<svg viewBox="0 0 24 24" class="${c}">${ICONS[n]}</svg>`;
+const CATS = [
+  { id:'introducere', label:'Introducere', icon:'book', desc:'Primii pași, taste și comenzi' },
+  { id:'joburi', label:'Joburi', icon:'job', desc:'Munci legale și cât plătesc' },
+  { id:'factiuni', label:'Facțiuni', icon:'shield', desc:'Poliție, SMURD, Mecanic, Taxi' },
+  { id:'ilegal', label:'Ilegal', icon:'mask', desc:'Jafuri, mafii, droguri, hacking' },
+  { id:'vehicule', label:'Vehicule', icon:'car', desc:'Dealership, garaj, tuning, permis' },
+  { id:'economie', label:'Economie', icon:'coin', desc:'Bancă, salariu, market, cazinou' },
+  { id:'oras', label:'Viața în oraș', icon:'city', desc:'Magazine, haine, telefon, sală' },
+  { id:'evenimente', label:'Evenimente', icon:'star', desc:'Crăciun, Revelion, OZN' },
+];
+const P = [];
+const page = (cat, id, title, updated, html) => P.push({ cat, id, title, updated, html });
+// ───────────── INTRODUCERE ─────────────
+page('introducere', 'ghid', 'Ghidul începătorului', '2026-12-02', `
+<p>Bine ai venit pe <b>Nexus România RP</b>! Aici ai tot ce-ți trebuie în primele 30 de minute pe server.</p>
+<h2>1. Buletinul</h2>
+<p>Când intri prima dată, îți completezi <b>buletinul</b>: nume, prenume, data nașterii (vârsta între 18 și 90 de ani), sex. Apoi apari în fața <b>Secției de Poliție Mission Row</b>. Cu <code>/actele</code> îți vezi buletinul și permisul, iar cu <code>/arata</code> i le arăți jucătorului din fața ta.</p>
+<h2>2. Tutorialul</h2>
+<p>O voce te ghidează prin primii pași. Obiectivele apar în colțul ecranului:</p>
+<ol><li>Completează-ți buletinul.</li><li>Mergi la magazinul de haine (ai waypoint) și cumpără-ți ceva.</li><li>Mergi la <b>Școala de șoferi</b> (Strawberry).</li><li>Apasă <b>E</b> și dă tura de examen ca să iei permisul.</li></ol>
+<p>Dacă ai mai jucat și vrei să sari peste: <code>/saritutorial</code>.</p>
+<h2>3. Primii bani</h2>
+<ul><li><b>Salariul de bază:</b> 3.000 lei pe card la fiecare 30 de minute jucate (nu se numără cât stai AFK). Vezi cât mai ai cu <code>/salariu</code>.</li>
+<li><b>Joburi:</b> 20 de munci legale în tot orașul. Ține apăsat <b>ALT</b> lângă NPC-ul jobului. Vezi <a href="#joburi">Joburi civile</a>.</li>
+<li><b>Reciclare:</b> cauți prin tomberoane și vinzi la centrul de reciclare. Bun pentru început, nu-ți trebuie nimic.</li></ul>
+<h2>4. Cum te deplasezi</h2>
+<ul><li>Lângă spawn (în fața secției) poți închiria un <b>Faggio Sport</b> cu 150 lei.</li><li><b>Metroul</b> are 10 stații, biletul e 25 de lei.</li><li>Când strângi bani, îți iei mașină de la <a href="#dealership">Dealership</a>.</li></ul>
+<div class="note">Ai o problemă? Apasă <b>K</b> și deschide un <b>ticket</b> la staff (bug, reclamație, întrebare sau ajutor).</div>`);
+
+page('introducere', 'taste', 'Taste', '2026-12-02', `
+<p>Toate tastele se pot schimba din <b>Setări → Taste → FiveM</b>.</p>
+<div class="keys">
+<div class="key"><kbd>K</kbd>Meniul principal (acțiuni, tickete, invită prieteni)</div>
+<div class="key"><kbd>I</kbd>Inventar</div>
+<div class="key"><kbd>F1</kbd>Telefon</div>
+<div class="key"><kbd>T</kbd>Chat</div>
+<div class="key"><kbd>F3</kbd>Meniul de animații</div>
+<div class="key"><kbd>L</kbd>Încui / descui mașina</div>
+<div class="key"><kbd>B</kbd>Centura de siguranță</div>
+<div class="key"><kbd>E</kbd>Interacțiuni (uși, magazine, NPC-uri)</div>
+<div class="key"><kbd>ALT</kbd>Ține apăsat lângă NPC-ul unui job</div>
+<div class="key"><kbd>Y</kbd>Accepți un apel (facțiuni)</div>
+<div class="key"><kbd>F6</kbd>Tableta poliției (MDT)</div>
+<div class="key"><kbd>H</kbd>Aparatul foto (job Paparazzi)</div>
+<div class="key"><kbd>G</kbd>Iei bulgări de zăpadă (iarna)</div>
+</div>`);
+
+page('introducere', 'comenzi', 'Comenzi disponibile', '2026-12-02', `
+<h2>Roleplay și chat</h2>
+<div class="scroll"><table><tr><th>Comandă</th><th>Ce face</th></tr>
+<tr><td><code>/me</code></td><td>Descrie o acțiune a personajului (apare deasupra capului)</td></tr>
+<tr><td><code>/do</code></td><td>Descrie o situație, ce se vede</td></tr>
+<tr><td><code>/try</code></td><td>Încerci ceva: reușește sau nu, la întâmplare</td></tr>
+<tr><td><code>/s</code></td><td>Strigi, te aud cei până la 50 m</td></tr>
+<tr><td><code>/w</code></td><td>Șoptești, te aud doar cei de lângă tine (3 m)</td></tr>
+<tr><td><code>/ooc</code></td><td>Chat global în afara rolului</td></tr>
+<tr><td><code>/pm</code> · <code>/re</code></td><td>Mesaj privat / răspunzi la ultimul mesaj privat</td></tr>
+<tr><td><code>/clearchat</code> · <code>/togglechat</code></td><td>Îți cureți chatul / alegi dacă chatul stă mereu vizibil</td></tr></table></div>
+<h2>Personaj</h2>
+<div class="scroll"><table><tr><th>Comandă</th><th>Ce face</th></tr>
+<tr><td><code>/e</code> · <code>/emotes</code></td><td>Faci o animație (<code>/e c</code> o oprește) / lista animațiilor</td></tr>
+<tr><td><code>/mers</code> · <code>/expresie</code></td><td>Schimbi stilul de mers / expresia feței</td></tr>
+<tr><td><code>/carry</code></td><td>Iei pe umăr jucătorul din fața ta</td></tr>
+<tr><td><code>/actele</code> · <code>/arata</code> · <code>/permis</code> · <code>/portarma</code></td><td>Acte: le vezi sau le arăți altcuiva</td></tr>
+<tr><td><code>/haine</code></td><td>Îți pui la loc hainele salvate</td></tr>
+<tr><td><code>/codhaina</code> · <code>/cautahaina</code></td><td>Afli codul din magazin al unei haine</td></tr>
+<tr><td><code>/skilluri</code></td><td>Vezi skill-urile (Rezistență, Forță, Plămâni, Tragere)</td></tr>
+<tr><td><code>/salariu</code></td><td>Peste câte minute primești salariul</td></tr></table></div>
+<h2>Mașini și obiecte</h2>
+<div class="scroll"><table><tr><th>Comandă</th><th>Ce face</th></tr>
+<tr><td><code>/chei</code> · <code>/dachei</code></td><td>Vezi ce chei ai / dai cheile unui jucător de lângă tine</td></tr>
+<tr><td><code>/market</code></td><td>Market-ul jucătorilor: vinzi și cumperi cu anunțuri</td></tr>
+<tr><td><code>/inventar</code> · <code>/trade</code></td><td>Inventarul / schimb cu un jucător de lângă tine</td></tr>
+<tr><td><code>/radio</code> · <code>/r</code></td><td>Stația radio (trebuie s-o ai în inventar) / mesaj pe frecvență</td></tr>
+<tr><td><code>/pescuiesc</code></td><td>Pescuiești (cu fața spre apă, undiță + momeală)</td></tr>
+<tr><td><code>/laptop</code></td><td>Laptopul de hacking (trebuie să-l ai în inventar)</td></tr></table></div>
+<h2>Curse și evenimente</h2>
+<div class="scroll"><table><tr><th>Comandă</th><th>Ce face</th></tr>
+<tr><td><code>/cursa</code> · <code>/intracursa</code> · <code>/startcursa</code> · <code>/parasestecursa</code></td><td>Curse ilegale cu miză</td></tr>
+<tr><td><code>/creeazatraseu</code> · <code>/stergetraseu</code></td><td>Îți faci / ștergi propriul traseu de cursă</td></tr>
+<tr><td><code>/undesanie</code></td><td>GPS spre Sania lui Moș Crăciun (când zboară)</td></tr>
+<tr><td><code>/renunta</code></td><td>Renunți la questul de Crăciun</td></tr></table></div>`);
+
+page('introducere', 'faq', 'Întrebări frecvente', '2026-12-02', `
+<h3>Cum fac bani repede la început?</h3><p>Joburile cu mașina plătesc cel mai bine: <b>Camionagiu</b> (3.500–5.000 lei pe transport) și <b>Transport valori</b> (900–1.250 lei pe predare). Pe lângă ele primești 3.000 lei salariu la fiecare 30 de minute jucate.</p>
+<h3>Am murit. Ce fac?</h3><p>Intri în comă și poți fi salvat de <b>SMURD</b>. Dacă nu vine nimeni, te trezești singur după 100 de secunde în fața Secției de Poliție.</p>
+<h3>Unde-mi găsesc mașina?</h3><p>La orice garaj (iconița albastră de pe hartă) sau din aplicația <b>Garaj</b> din telefon. Dacă a rămas afară sau a fost distrusă, o recuperezi cu 500 de lei.</p>
+<h3>Cum intru într-o facțiune (Poliție, SMURD, Mecanic, Taxi)?</h3><p>Liderii facțiunii te angajează. După ce ești angajat, intri în tură la <b>vestiarul</b> facțiunii (apeși E). Vezi <a href="#politie">Facțiuni</a>.</p>
+<h3>Cum raportez un bug sau un jucător?</h3><p>Apasă <b>K</b> → Tickete. Alegi categoria (Bug, Reclamație, Întrebare, Ajutor) și scrii ce s-a întâmplat. Poți avea maxim 2 tickete deschise.</p>
+<h3>Primesc ceva dacă îmi aduc prietenii?</h3><p>Da, vezi <a href="#invita">Invită prieteni</a>: până la 150.000 lei bonus.</p>`);
+
+page('introducere', 'invita', 'Invită prieteni', '2026-12-02', `
+<p>Fiecare jucător are un <b>cod de invitație</b> în meniul <b>K</b>. Un jucător nou îl scrie în primele 5 ore jucate.</p>
+<div class="scroll"><table><tr><th>Cine</th><th>Când</th><th class="n">Bonus</th></tr>
+<tr><td>Jucătorul nou</td><td>Imediat ce scrie codul</td><td class="n">5.000 lei</td></tr>
+<tr><td>Jucătorul nou</td><td>Când ajunge la 3 ore jucate</td><td class="n">10.000 lei</td></tr>
+<tr><td>Cel care a invitat</td><td>Când prietenul ajunge la 3 ore</td><td class="n">25.000 lei</td></tr>
+<tr><td>Recrutor</td><td>3 prieteni aduși</td><td class="n">25.000 lei</td></tr>
+<tr><td>Ambasador</td><td>5 prieteni aduși</td><td class="n">50.000 lei</td></tr>
+<tr><td>Legendă Nexus</td><td>10 prieteni aduși</td><td class="n">150.000 lei</td></tr></table></div>
+<p>Banii vin pe card, chiar dacă ești offline când prietenul tău termină cele 3 ore.</p>`);
+
+// ───────────── JOBURI ─────────────
+page('joburi', 'joburi', 'Joburi civile', '2026-12-02', `
+<p>Mergi la NPC-ul jobului (iconița de pe hartă), <b>ține apăsat ALT</b> și alege <b>Începe munca</b>. La final te întorci la NPC și încasezi. Plata vine <b>cash</b>, maxim 5.000 lei pe tură.</p>
+<div class="scroll"><table><tr><th>Job</th><th>Unde</th><th>Plata</th></tr>
+<tr><td>Miner</td><td>Cariera El Burro Heights</td><td>350–550 lei / piatră</td></tr>
+<tr><td>Constructor</td><td>Șantierul din Pillbox Hill (iei uniforma)</td><td>350–550 lei / lucrare</td></tr>
+<tr><td>Grădinar</td><td>Parcul Mirror Park</td><td>250–400 lei / zonă</td></tr>
+<tr><td>Gunoier</td><td>Depozit salubritate</td><td>350–550 lei / sac</td></tr>
+<tr><td>Poștaș</td><td>GoPostal Vinewood</td><td>500–750 lei / colet</td></tr>
+<tr><td>Livrator Pizza</td><td>Pizzerie Downtown Vinewood</td><td>500–750 lei / livrare</td></tr>
+<tr><td>Electrician</td><td>Depozit La Mesa</td><td>650–950 lei / reparație</td></tr>
+<tr><td>Camionagiu</td><td>Portul Los Santos</td><td>3.500–5.000 lei / transport</td></tr>
+<tr><td>Bolt</td><td>Hub Bolt, parcarea din Vinewood</td><td>~1 leu / metru (minim 300 lei / cursă)</td></tr>
+<tr><td>Bolt Food</td><td>Hub Bolt Food, Spanish Avenue</td><td>450–700 lei / comandă</td></tr>
+<tr><td>Șofer de autobuz</td><td>Autobaza Dashound</td><td>400–600 lei / stație</td></tr>
+<tr><td>Asistență rutieră</td><td>Depou tractări La Puerta</td><td>600–900 lei / intervenție</td></tr>
+<tr><td>Transport valori</td><td>Pacific Standard Bank</td><td>900–1.250 lei / predare</td></tr>
+<tr><td>Distribuitor de ziare</td><td>Parcarea de pe plaja Vespucci</td><td>300–450 lei / ziar</td></tr>
+<tr><td>Măturător stradal</td><td>Legion Square</td><td>250–400 lei / zonă</td></tr>
+<tr><td>Spălător auto</td><td>Spălătoria din Davis</td><td>300–450 lei / mașină</td></tr>
+<tr><td>Tăietor de lemne</td><td>Gaterul din Paleto Forest</td><td>350–550 lei / buștean</td></tr>
+<tr><td>Fermier</td><td>Câmpul din Grapeseed</td><td>300–450 lei / rând</td></tr>
+<tr><td>Petrolist</td><td>Sondele din Grand Senora</td><td>400–600 lei / sondă</td></tr>
+<tr><td>Măcelar</td><td>Ferma de pui din Paleto</td><td>300–450 lei / lot</td></tr></table></div>
+<div class="note">Joburile cu mașină îți dau vehiculul firmei la start. Nu-l abandona: te întorci cu el la NPC ca să încasezi.</div>`);
+
+page('joburi', 'pescuit', 'Pescuit și vânătoare', '2026-12-02', `
+<p>Totul se cumpără și se vinde la <b>Piața de pește &amp; vânat</b> de pe <b>Del Perro Pier</b>.</p>
+<h2>Ce cumperi</h2>
+<div class="scroll"><table><tr><th>Obiect</th><th class="n">Preț</th></tr>
+<tr><td>Undiță</td><td class="n">450 lei</td></tr><tr><td>Momeală (pachet de 10 sau 50)</td><td class="n">3 lei / buc.</td></tr><tr><td>Cuțit de vânătoare</td><td class="n">350 lei</td></tr></table></div>
+<h2>Pescuit</h2>
+<p>Stai cu fața spre apă și scrie <code>/pescuiesc</code>. Fiecare aruncare consumă o momeală, iar peștele mușcă în 6–16 secunde.</p>
+<div class="scroll"><table><tr><th>Captură</th><th>Cât de des</th><th class="n">Se vinde cu</th></tr>
+<tr><td>Hering</td><td>foarte des</td><td class="n">20–35 lei</td></tr><tr><td>Crap</td><td>des</td><td class="n">60–90 lei</td></tr>
+<tr><td>Șalău</td><td>des</td><td class="n">80–120 lei</td></tr><tr><td>Somn</td><td>uneori</td><td class="n">150–220 lei</td></tr>
+<tr><td>Ton</td><td>rar</td><td class="n">400–600 lei</td></tr><tr><td>Rechin mic</td><td>foarte rar</td><td class="n">900–1.400 lei</td></tr>
+<tr><td>Gheată veche</td><td>uneori</td><td class="n">1–3 lei</td></tr></table></div>
+<h2>Vânătoare</h2>
+<p>Mergi la <b>cabana de vânătoare din pădurea Paleto</b>. Primești o pușcă (o predai la final) și pleci în zona cu animale. După ce împuști un animal, apeși <b>E</b> lângă el ca să-l jupoi (îți trebuie cuțitul).</p>
+<div class="scroll"><table><tr><th>Produs</th><th class="n">Se vinde cu</th></tr>
+<tr><td>Carne de iepure</td><td class="n">60–90 lei</td></tr><tr><td>Carne de căprioară</td><td class="n">180–260 lei</td></tr>
+<tr><td>Carne de mistreț</td><td class="n">220–300 lei</td></tr><tr><td>Piele</td><td class="n">100–160 lei</td></tr>
+<tr><td>Piele de calitate (12% șanse)</td><td class="n">400–600 lei</td></tr></table></div>`);
+
+page('joburi', 'reciclare', 'Reciclare', '2026-12-02', `
+<p>Cel mai simplu mod de a face bani: nu-ți trebuie nimic. Cauți prin <b>tomberoanele din oraș</b> (stai lângă unul și apeși E, durează 5 secunde) și vinzi ce găsești la <b>Centrul de reciclare</b>.</p>
+<div class="scroll"><table><tr><th>Material</th><th class="n">Preț / buc.</th></tr>
+<tr><td>Carton</td><td class="n">30 lei</td></tr><tr><td>Sticle de plastic</td><td class="n">40 lei</td></tr><tr><td>Doze de aluminiu</td><td class="n">50 lei</td></tr><tr><td>Sticle de sticlă</td><td class="n">60 lei</td></tr></table></div>
+<ul><li>Găsești 1–4 obiecte într-un tomberon; uneori e gol.</li><li>În sac încap 40 de obiecte.</li><li>Același tomberon se umple din nou după 15 minute.</li></ul>`);
+
+page('joburi', 'paparazzi', 'Paparazzi', '2026-12-02', `
+<p>Fotografiezi vedete prin oraș și vinzi pozele la <b>Agenția Weazel News</b>.</p>
+<ol><li>Mergi la agenție și ia jobul.</li><li>Vedetele apar în locuri cunoscute: Del Perro Pier, Vinewood Boulevard, Clubul de golf, Hotelul Richman, Observatorul Galileo, Bahama Mamas și altele.</li><li>Apasă <b>H</b> pentru aparatul foto și fă poze. Ai grijă la bodyguarzi.</li><li>Pozele făcute în timpul unui <b>„moment”</b> (scandal, ceartă) valorează de 1,8 ori mai mult.</li><li>Te întorci la agenție și vinzi. Agenția cumpără cele mai bune 5 poze, maxim 5.000 lei pe vânzare.</li></ol>
+<p>Poți avea maxim 10 poze la tine. Vedete: Tyler Dixon, Lazlow, Poppy Mitchell, Lacey Jonas, Miranda Cowan, Solomon Richards, Jay Norris, Tracey De Santa, Kerry McIntosh.</p>`);
+
+// ───────────── FACTIUNI ─────────────
+page('factiuni', 'politie', 'Poliție', '2026-12-02', `
+<p>Secția de Poliție <b>Mission Row</b>. Intri în tură la vestiar (E). Salariul vine pe card la fiecare 15 minute, doar cât ești în tură.</p>
+<div class="scroll"><table><tr><th>Grad</th><th class="n">Salariu / 15 min</th></tr>
+<tr><td>1. Cadet</td><td class="n">1.500 lei</td></tr><tr><td>2. Agent</td><td class="n">2.000 lei</td></tr><tr><td>3. Agent Principal</td><td class="n">2.500 lei</td></tr>
+<tr><td>4. Sergent</td><td class="n">3.000 lei</td></tr><tr><td>5. Inspector</td><td class="n">3.500 lei</td></tr><tr><td>6. Comisar</td><td class="n">4.200 lei</td></tr><tr><td>7. Chestor</td><td class="n">5.000 lei</td></tr></table></div>
+<h2>Ce poți face</h2>
+<ul><li>Cătușe, percheziție, amenzi (maxim 50.000 lei), închisoare (maxim 60 de minute), din meniul <b>K</b>.</li><li>Tableta poliției <b>MDT</b> se deschide cu F6.</li><li>Apelurile apar pe hartă; le accepți cu <b>Y</b>.</li><li>La jafuri primești un <b>cerc roșu</b> pe hartă la locul faptei.</li><li>Ridici permisul port-armă cu <code>/stergeportarma</code>.</li></ul>
+<h2>Mașini și arme (după grad)</h2>
+<p>Stanier (1), Buffalo (2), Motocicletă (2), Interceptor (3), Transporter (3), SUV neinscripționat (5). Arme: baston, taser, lanternă și extinctor (1), pistol (2), shotgun (4), carabină (5).</p>`);
+
+page('factiuni', 'smurd', 'SMURD', '2026-12-02', `
+<p>Spitalul <b>Pillbox</b>. Salvezi jucătorii aflați în comă, tratezi răniții și răspunzi la apeluri. Salariu la fiecare 15 minute în tură.</p>
+<div class="scroll"><table><tr><th>Grad</th><th class="n">Salariu / 15 min</th></tr>
+<tr><td>1. Stagiar</td><td class="n">1.500 lei</td></tr><tr><td>2. Paramedic</td><td class="n">2.200 lei</td></tr><tr><td>3. Asistent</td><td class="n">2.800 lei</td></tr>
+<tr><td>4. Medic</td><td class="n">3.500 lei</td></tr><tr><td>5. Medic Șef</td><td class="n">4.200 lei</td></tr><tr><td>6. Director</td><td class="n">5.000 lei</td></tr></table></div>
+<p>Mașina facțiunii: Ambulanță. Polițiștii și medicii nu iau amenzi de la radare.</p>`);
+
+page('factiuni', 'mecanic', 'Mecanic', '2026-12-02', `
+<p>Atelierul <b>Benny's</b>. Repari și tractezi mașini, apoi trimiți factura clientului (maxim 50.000 lei).</p>
+<div class="scroll"><table><tr><th>Grad</th><th class="n">Salariu / 15 min</th></tr>
+<tr><td>1. Ucenic</td><td class="n">1.200 lei</td></tr><tr><td>2. Mecanic</td><td class="n">1.800 lei</td></tr><tr><td>3. Mecanic Senior</td><td class="n">2.500 lei</td></tr>
+<tr><td>4. Șef Atelier</td><td class="n">3.200 lei</td></tr><tr><td>5. Patron</td><td class="n">4.000 lei</td></tr></table></div>
+<p>Mașini: Tractare (1), Platformă (2).</p>`);
+
+page('factiuni', 'taxi', 'Taxi', '2026-12-02', `
+<p>Depoul de taxi. Intri în tură la vestiar (E) și iei mașina din garaj. Clienții te comandă din aplicația <b>Taxi</b> din telefon.</p>
+<p>Prețul cursei se calculează singur: <b>100 lei</b> la urcare + <b>600 lei pe kilometru</b>, maxim 5.000 lei.</p>
+<div class="scroll"><table><tr><th>Grad</th><th class="n">Salariu / 15 min</th></tr>
+<tr><td>1. Șofer</td><td class="n">800 lei</td></tr><tr><td>2. Șofer Senior</td><td class="n">1.200 lei</td></tr><tr><td>3. Dispecer</td><td class="n">1.600 lei</td></tr><tr><td>4. Patron</td><td class="n">2.200 lei</td></tr></table></div>`);
+
+page('factiuni', 'mafii', 'Sindicat și mafii', '2026-12-02', `
+<p><b>Sindicatul</b> are sediul în casa lui Michael din Rockford Hills. Șeful Sindicatului creează mafiile din <code>/sindicat</code> și le dă unui lider.</p>
+<h2>Gradele într-o mafie</h2>
+<div class="scroll"><table><tr><th>Grad</th><th class="n">Salariu de bază / 30 min</th></tr>
+<tr><td>Recrut</td><td class="n">300 lei</td></tr><tr><td>Membru</td><td class="n">600 lei</td></tr><tr><td>Locotenent</td><td class="n">1.000 lei</td></tr><tr><td>Co-Lider</td><td class="n">1.500 lei</td></tr><tr><td>Lider</td><td class="n">2.000 lei</td></tr></table></div>
+<h2>Meniul K</h2>
+<ul><li><b>Acțiuni Mafie:</b> încătușezi / descătușezi pe cineva de lângă tine.</li><li><b>Mafia mea:</b> liderul adaugă membri, numește co-lideri, schimbă salariile (maxim 5.000 lei) și gradele.</li></ul>
+<p>O mafie poate avea maxim 40 de membri. Ușile sediului sunt încuiate pentru cei din afară.</p>`);
+
+// ───────────── ILEGAL ─────────────
+page('ilegal', 'jafuri', 'Jafuri', '2026-12-01', `
+<div class="note warn">Toate jafurile alertează poliția. Pe harta polițiștilor apare un <b>cerc roșu</b> la locul faptei timp de 3 minute.</div>
+<h2>Jaf la magazin (casierul)</h2>
+<p>În 12 magazine (24/7, LTD, Rob's Liquor) e un <b>casier NPC</b> la tejghea.</p>
+<ol><li>Intră cu o <b>armă de foc</b>, ține apăsat click dreapta și ochește casierul o secundă.</li><li>Casierul ridică mâinile și începe să-ți bage banii în pungă.</li><li><b>Ține arma pe el</b> 45 de secunde. Dacă o lași jos mai mult de 6 secunde, se ascunde sub tejghea și jaful eșuează.</li><li>Nu ieși din magazin și nu-l împușca, altfel nu primești nimic.</li></ol>
+<p>Recompensă: <b>2.000–5.000 lei</b> cash. Trebuie să fie cel puțin 1 polițist în tură. Același magazin se poate jefui din nou după 30 de minute.</p>
+<h2>Bijuteria Vangelico</h2>
+<p>Spargi vitrinele (5 secunde fiecare) și primești 1–3 <b>bijuterii</b> pe vitrină. După alarmă ai 15 minute. Trebuie 2 polițiști în tură; pauză 60 de minute. Bijuteriile le vinzi la <b>Amanet</b> cu 450–750 lei bucata.</p>
+<h2>Bănci Fleeca</h2>
+<p>Ai nevoie de un <b>dispozitiv de hack</b> (7.500 lei la Amanet). Spargi sistemul (3 încercări), aștepți 60 de secunde să se deschidă ușa seifului, apoi golești cutiile de valori în 4 runde: <b>24.000–40.000 lei</b> în total. Trebuie 3 polițiști în tură; pauză 90 de minute.</p>
+<p>Bănci: Fleeca Legion Square, Hawick, Burton, Rockford, Great Ocean, Route 68.</p>`);
+
+page('ilegal', 'cayo', 'Plantația de pe Cayo Perico', '2026-12-02', `
+<ol><li>Cumpără <b>Pliculețe Ziplock</b> de la orice magazin alimentar (2 lei bucata). Fără ele nu poți strânge marfa.</li>
+<li>La <b>Aeroportul LS</b> (la heliporturi) închiriezi un elicopter Frogger cu <b>2.500 lei</b>. Primești waypoint spre pista de pe Cayo.</li>
+<li>Pe insulă închiriezi un <b>ATV</b> cu 500 lei.</li>
+<li>La portul de nord cumperi <b>semințe de coca</b> cu 5 lei bucata (maxim 100 o dată).</li>
+<li>Mergi la <b>Plantația de droguri</b> și plantezi. O plantă e gata în 10 secunde.</li>
+<li>Culegi plantele: fiecare dă 1–2 <b>Cocaină</b> și consumă câte un pliculeț pe bucată.</li></ol>
+<p>Poți avea maxim 30 de plante în același timp.</p>`);
+
+page('ilegal', 'hacker', 'Hacker', '2026-12-02', `
+<p>Cumperi <b>Laptopul GhostBook</b> cu <b>25.000 lei</b> de la vânzătorul din La Mesa și îl deschizi cu <code>/laptop</code>. Pe laptop ai sistemul GhostOS cu aplicațiile: Terminal, NetScan, BreachKit, DarkMarket, Profil și Ajutor.</p>
+<h2>Ce poți face</h2>
+<ul><li><b>Bancomate:</b> le găsești cu NetScan și le spargi cu BreachKit (porturi, matrice, parolă) înainte să se umple bara de trace. Primești <b>2.000–6.000 lei</b> (+8% pe nivel). Poliția primește alarma după 30 de secunde.</li>
+<li><b>Telefoane:</b> furi <b>date</b> de pe telefoanele oamenilor din jur și le vinzi pe DarkMarket cu 350–800 lei bucata.</li></ul>
+<h2>Upgrade-uri (DarkMarket)</h2>
+<div class="scroll"><table><tr><th>Upgrade</th><th>Efect</th><th class="n">Preț</th></tr>
+<tr><td>Scanner Pro</td><td>Vezi ținte de 2× mai departe</td><td class="n">10.000 lei</td></tr>
+<tr><td>Brute v2</td><td>+2 încercări la parolă</td><td class="n">12.000 lei</td></tr>
+<tr><td>Proxy Chain</td><td>Trace-ul urcă cu 25% mai încet</td><td class="n">15.000 lei</td></tr>
+<tr><td>Buffer+</td><td>+1 loc în buffer la Breach Protocol</td><td class="n">18.000 lei</td></tr>
+<tr><td>Ghost VPN</td><td>Poliția primește alarma cu 30 s mai târziu</td><td class="n">25.000 lei</td></tr></table></div>
+<p>Câștigi experiență la fiecare spargere; nivelul maxim e 15.</p>`);
+
+// ───────────── VEHICULE ─────────────
+page('vehicule', 'dealership', 'Dealership', '2026-12-01', `
+<p>Dealership-ul e în <b>Puerto Del Sol</b> (iconița cu mașină de pe hartă). Apeși E, alegi mașina, poți face <b>test drive</b> 2 minute, apoi o cumperi.</p>
+<p>Categorii: Super, Sport, Sedan, SUV, Moto și <b>Custom</b> (mașini reale adăugate pe server).</p>
+<h2>Mașini custom</h2>
+<div class="scroll"><table><tr><th>Mașină</th><th class="n">Preț</th></tr>
+<tr><td>Lamborghini Terzo Millennio 2017 <span style="color:var(--gold)">nou</span></td><td class="n">500.000 lei</td></tr>
+<tr><td>Rolls-Royce Cullinan BB</td><td class="n">450.000 lei</td></tr>
+<tr><td>McLaren 765LT</td><td class="n">400.000 lei</td></tr>
+<tr><td>Ferrari SF90 Stradale</td><td class="n">400.000 lei</td></tr>
+<tr><td>BMW M3 G80</td><td class="n">363.000 lei</td></tr>
+<tr><td>Rolls-Royce 103EX Vision NEXT 100 (2016) <span style="color:var(--gold)">nou</span></td><td class="n">350.000 lei</td></tr>
+<tr><td>Audi R8</td><td class="n">300.000 lei</td></tr>
+<tr><td>Brabus Rocket 900</td><td class="n">100.000 lei</td></tr>
+<tr><td>Toyota Supra A90</td><td class="n">60.000 lei</td></tr></table></div>`);
+
+page('vehicule', 'garaj', 'Garaje și chei', '2026-12-02', `
+<ul><li>Garajele sunt marcate pe hartă cu iconița albastră (cel principal e în <b>Legion Square</b>). Pe jos apeși E ca să-ți scoți mașina; cu mașina oprești în punct ca s-o parchezi.</li>
+<li>Mașina rămasă afară, distrusă sau pierdută o <b>recuperezi cu 500 de lei</b>.</li>
+<li>Din telefon, aplicația <b>Garaj</b> îți arată toate mașinile.</li>
+<li><b>L</b> încuie / descuie mașina de la 8 metri. <code>/chei</code> îți arată cheile, <code>/dachei</code> le dă unui prieten.</li></ul>`);
+
+page('vehicule', 'tuning', 'Tuning', '2026-12-02', `
+<p>Atelierele <b>Nexus Customs</b>: LS Customs Burton, La Mesa, Aeroport, Harmony și Beeker's Paleto. Intri cu mașina ta în cerc.</p>
+<ul><li>Motor, frâne, transmisie, suspensie, turbo, blindaj.</li><li>Vopsea, jante, neoane, faruri xenon, geamuri fumurii, plăcuță.</li><li>Extra: <b>stance</b> (cambră), vopsea <b>curcubeu</b>, look „rat”, <b>sunet de motor</b> schimbat.</li><li>Până la 5 <b>preseturi</b> salvate, ca să pui o configurație dintr-un click.</li><li>Camere: U, J, L, B (ținut apăsat) și H.</li></ul>
+<h2>Prețuri</h2>
+<div class="scroll"><table><tr><th>Piesă</th><th class="n">Preț</th></tr>
+<tr><td>Motor (nivel 1–4)</td><td class="n">9.000–50.000 lei</td></tr><tr><td>Frâne (1–3)</td><td class="n">6.000–20.000 lei</td></tr>
+<tr><td>Transmisie (1–3)</td><td class="n">7.000–24.000 lei</td></tr><tr><td>Suspensie (1–5)</td><td class="n">4.000–25.000 lei</td></tr>
+<tr><td>Blindaj (1–5)</td><td class="n">12.000–60.000 lei</td></tr><tr><td>Turbo</td><td class="n">35.000 lei</td></tr>
+<tr><td>Vopsea curcubeu</td><td class="n">25.000 lei</td></tr><tr><td>Sunet de motor</td><td class="n">12.000 lei</td></tr>
+<tr><td>Neoane</td><td class="n">9.000 lei</td></tr><tr><td>Jante</td><td class="n">7.000 lei</td></tr><tr><td>Stance</td><td class="n">6.000 lei</td></tr>
+<tr><td>Xenon</td><td class="n">6.000 lei</td></tr><tr><td>Vopsea (principală / secundară)</td><td class="n">4.000 lei</td></tr>
+<tr><td>Piese de caroserie / interior</td><td class="n">3.500 lei</td></tr><tr><td>Geamuri fumurii, rat look</td><td class="n">3.000 lei</td></tr>
+<tr><td>Reparație</td><td class="n">1.500 lei</td></tr></table></div>
+<p>Plătești doar ce schimbi. Poți tuna doar mașinile tale.</p>`);
+
+page('vehicule', 'permis', 'Permis și reguli de drum', '2026-12-02', `
+<h2>Permisul de conducere</h2>
+<p>La <b>Școala de șoferi</b> din Strawberry apeși E și dai tura de examen cu o Blista, pe traseul marcat. Permisul e gratuit. Îl vezi cu <code>/permis</code>.</p>
+<h2>Radare</h2>
+<p>Pe hartă sunt radare fixe (iconițele lor apar și pe hartă, și în Waze). Toleranța e 5 km/h. Amenda se ia de pe card:</p>
+<div class="scroll"><table><tr><th>Peste limită</th><th class="n">Amendă</th></tr>
+<tr><td>până la 20 km/h</td><td class="n">150 lei</td></tr><tr><td>până la 40 km/h</td><td class="n">400 lei</td></tr><tr><td>până la 60 km/h</td><td class="n">800 lei</td></tr><tr><td>peste 60 km/h</td><td class="n">1.500 lei</td></tr></table></div>
+<h2>Centura</h2>
+<p>Pui centura cu <b>B</b>. Fără ea, la un impact peste 50 km/h zbori prin parbriz și te rănești. Mașina bipăie până o pui.</p>`);
+
+page('vehicule', 'inchirieri', 'Închirieri și metrou', '2026-12-02', `
+<h2>Scutere</h2><p>În fața Secției de Poliție (lângă spawn) închiriezi un <b>Faggio Sport</b> cu 150 lei. Dacă îl lași gol 15 minute, dispare singur.</p>
+<h2>Metrou</h2><p>Biletul costă <b>25 lei</b>. Trenul circulă singur pe linie și stă 18 secunde în fiecare stație: urci de pe peron cu E și cobori la stația ta cu E.</p>
+<p>Stații: LSIA Terminal 4, LSIA Parcare, Puerto Del Sol, Davis, Strawberry, Pillbox South, Little Seoul, Burton, Portola Drive, Del Perro.</p>`);
+
+// ───────────── ECONOMIE ─────────────
+page('economie', 'banca', 'Bancă', '2026-12-02', `
+<p><b>Nexus Bank</b> are 8 sucursale (Fleeca și Pacific Standard) și bancomate în tot orașul.</p>
+<ul><li><b>Bancomat:</b> retragi maxim 50.000 lei o dată, cu PIN. 3 PIN-uri greșite blochează cardul 5 minute.</li><li><b>Transfer:</b> până la 1.000.000 lei, fără comision (și din aplicația Bancă din telefon).</li></ul>
+<h2>Împrumuturi</h2>
+<p>Între 5.000 și 150.000 lei, cu 12% dobândă, plătiți în <b>10 rate</b>. O rată se ia la fiecare 30 de minute jucate. Dacă nu ai bani de rată, datoria crește cu 5%.</p>`);
+
+page('economie', 'salariu', 'Salariu și facturi', '2026-12-02', `
+<ul><li><b>3.000 lei</b> pe card la fiecare <b>30 de minute jucate</b>. Dacă stai nemișcat 10 minute, timpul se oprește.</li><li>Facțiunile au salariu separat, la 15 minute, doar în tură.</li><li>Mafiile plătesc la 30 de minute membrilor online.</li></ul>
+<p><code>/salariu</code> îți arată cât mai ai până la următoarea plată.</p>`);
+
+page('economie', 'market', 'Market', '2026-12-02', `
+<p>Scrii <code>/market</code> și vinzi sau cumperi de la alți jucători, cu anunțuri: mașini, motociclete, mâncare, unelte, electronice, pește și vânat, bijuterii și altele. Poți avea maxim 10 anunțuri active. Nu se ia comision.</p>
+<p>Pentru schimb direct cu cineva de lângă tine folosește <code>/trade</code>.</p>`);
+
+page('economie', 'cazinou', 'Cazinou', '2026-12-02', `
+<p><b>Cazinoul Nexus</b> e la Diamond Casino. 1 jeton = 1 leu. Miza: între 50 și 10.000 de jetoane.</p>
+<ul><li><b>Păcănele clasice</b> cu 3 simboluri: trei de 7 plătesc de 200 de ori miza.</li><li><b>Fructe</b> cu 10 linii (miza pe linie 5–1.000): poți dubla câștigul de până la 5 ori la rând.</li></ul>
+<div class="note">Joacă doar cât îți permiți să pierzi.</div>`);
+
+page('economie', 'curse', 'Curse ilegale și drift', '2026-12-02', `
+<h2>Curse ilegale</h2>
+<p>Scrie <code>/cursa</code>, alegi traseul și miza (maxim 50.000 lei cash). Jucătorii din jur (120 m) primesc invitație și intră cu <code>/intracursa</code>. Organizatorul pornește cu <code>/startcursa</code>.</p>
+<ul><li>2–8 piloți. La 2 piloți câștigătorul ia tot; la 3+, locul 1 ia 70% și locul 2 ia 30%.</li><li>50% șanse ca poliția să primească alertă la start.</li><li>Îți faci propriile trasee cu <code>/creeazatraseu</code> (maxim 3).</li></ul>
+<h2>Drift</h2>
+<p>Zone de drift: Aeroportul LSIA, Portul LS, Mirror Park, Centrul orașului, Dealurile Vinewood, Sandy Shores, Grapeseed, Paleto Bay. O tură are 14 puncte și 4 minute.</p>
+<p>1 punct = 1 leu, maxim 10.000 lei pe tură. Multiplicatorul crește până la x5 cât ții drift-ul fără pauză.</p>`);
+
+// ───────────── VIATA IN ORAS ─────────────
+page('oras', 'magazine', 'Magazine și foame', '2026-12-02', `
+<p>Magazinele alimentare sunt în Strawberry, Grove Street, Vinewood, Mirror Park, Little Seoul, Vespucci, Murrieta Heights, Chumash, Sandy Shores și Paleto.</p>
+<div class="scroll"><table><tr><th>Produs</th><th class="n">Preț</th><th>Ce dă</th></tr>
+<tr><td>Măr</td><td class="n">3 lei</td><td>+12% foame, +8% sete</td></tr><tr><td>Apă</td><td class="n">4 lei</td><td>+45% sete</td></tr>
+<tr><td>Ciocolată</td><td class="n">6 lei</td><td>+15% foame</td></tr><tr><td>Suc</td><td class="n">6 lei</td><td>+35% sete</td></tr>
+<tr><td>Chipsuri</td><td class="n">7 lei</td><td>+15% foame, −5% sete</td></tr><tr><td>Pâine</td><td class="n">8 lei</td><td>+25% foame</td></tr>
+<tr><td>Cafea</td><td class="n">9 lei</td><td>+25% sete</td></tr><tr><td>Energizant</td><td class="n">12 lei</td><td>+30% sete</td></tr>
+<tr><td>Sandviș</td><td class="n">15 lei</td><td>+35% foame, +5% sete</td></tr><tr><td>Hot-dog</td><td class="n">15 lei</td><td>+35% foame</td></tr>
+<tr><td>Felie pizza</td><td class="n">18 lei</td><td>+40% foame</td></tr><tr><td>Burger</td><td class="n">25 lei</td><td>+50% foame</td></tr>
+<tr><td>Pliculețe Ziplock</td><td class="n">2 lei</td><td>pentru plantația de pe Cayo</td></tr><tr><td>Stație radio</td><td class="n">2.500 lei</td><td>vorbești pe o frecvență</td></tr></table></div>
+<h2>Foame și sete</h2>
+<p>Foamea scade de la 100% la 0% în 100 de minute, iar setea în 70 de minute (mai repede când alergi). La 0% pierzi viață încet.</p>`);
+
+page('oras', 'haine', 'Haine, frizerie și tatuaje', '2026-12-01', `
+<h2>Magazine de haine</h2>
+<p>Binco, Suburban, Ponsonbys și Discount. Probezi orice și plătești doar bucățile schimbate, cash sau card. Cu <code>/haine</code> îți pui la loc ținuta salvată.</p>
+<p><b>Nou:</b> categoria <b>✨ Haine Custom</b> din magazin conține hainele adăugate special pe server (de exemplu tricoul cu Dani Mocanu, pe Bărbat). Alegi haina din listă și culoarea dedesubt.</p>
+<h2>Frizerie</h2>
+<p>7 frizerii (Rockford Hills, Davis, Vespucci, Sandy Shores, Mirror Park, Hawick, Paleto).</p>
+<div class="scroll"><table><tr><th>Serviciu</th><th class="n">Preț</th></tr><tr><td>Tunsoare</td><td class="n">150 lei</td></tr><tr><td>Vopsit</td><td class="n">100 lei</td></tr><tr><td>Barbă</td><td class="n">80 lei</td></tr><tr><td>Lentile (culoarea ochilor)</td><td class="n">200 lei</td></tr><tr><td>Sprâncene / machiaj / fard / ruj</td><td class="n">40–60 lei</td></tr></table></div>
+<h2>Tatuaje</h2>
+<p>6 saloane (El Burro Heights, Vespucci, Vinewood, Chumash, Sandy Shores, Paleto). Seturi: Clasice, Plajă, Business, Hipster. Maxim 40 de tatuaje; ștergerea cu laser costă 500 lei bucata.</p>`);
+
+page('oras', 'telefon', 'Telefonul', '2026-12-02', `
+<p>Îl deschizi cu <b>F1</b>. Aplicații:</p>
+<ul><li><b>Mesaje, Contacte, Urgențe</b> (poliție, SMURD).</li><li><b>Taxi:</b> comanzi un taximetrist.</li><li><b>Bancă:</b> sold și transferuri. <b>Garaj:</b> mașinile tale.</li><li><b>Anunțuri:</b> un anunț costă 500 lei. <b>Nexus X:</b> rețeaua socială a orașului.</li><li><b>Match:</b> aplicația de dating a serverului.</li><li><b>Waze:</b> raportezi poliție, radar, accident, pericol, trafic sau groapă; primești alertă când te apropii de ele. Radarele fixe apar singure.</li><li><b>GPS:</b> locurile importante cu un click.</li><li>YouTube, TikTok, CarPlay, Cameră, Notițe, Calculator, Snake, Setări.</li></ul>`);
+
+page('oras', 'sala', 'Sală și skill-uri', '2026-12-02', `
+<p>Sala de la <b>Muscle Beach</b> (Vespucci). Abonamentul costă <b>1.500 lei pentru 7 zile</b>, la recepție.</p>
+<div class="scroll"><table><tr><th>Exercițiu</th><th>Crește</th></tr>
+<tr><td>Haltere, Flotări</td><td>Forță (+50% damage cu pumnii la 100)</td></tr><tr><td>Abdomene, Alergare pe loc</td><td>Rezistență (+8% viteză la sprint la 100)</td></tr><tr><td>Yoga &amp; respirație</td><td>Plămâni</td></tr></table></div>
+<p>O serie are 10 repetări: apeși <b>SPACE</b> la momentul potrivit. Pauză de 20 de secunde între serii.</p>
+<p>Skill-urile cresc și singure: alergatul crește Rezistența, înotul sub apă Plămânii, trasul cu arma Tragerea, iar pumnii Forța. Le vezi cu <code>/skilluri</code>.</p>`);
+
+page('oras', 'arme', 'Armurerie și port-armă', '2026-12-02', `
+<p>9 armurerii. Ca să cumperi arme îți trebuie <b>permisul port-armă</b>: test la poligonul din Cypress Flats, <b>1.500 lei</b>. Răspunzi corect la 8 din 10 întrebări și nimerești 8 din 12 ținte.</p>
+<div class="scroll"><table><tr><th>Armă</th><th class="n">Preț</th></tr>
+<tr><td>SNS Pistol</td><td class="n">3.000 lei</td></tr><tr><td>Pistol</td><td class="n">4.500 lei</td></tr><tr><td>Pistol Vintage</td><td class="n">5.500 lei</td></tr><tr><td>Pistol de luptă</td><td class="n">6.500 lei</td></tr>
+<tr><td>Pistol Mk II</td><td class="n">8.000 lei</td></tr><tr><td>Pistol greu</td><td class="n">9.000 lei</td></tr><tr><td>Pistol .50</td><td class="n">11.000 lei</td></tr></table></div>
+<p>Muniție: 24 de gloanțe = 240 lei, 60 = 550 lei, 120 = 1.000 lei (maxim 250 la tine).</p>`);
+
+page('oras', 'distractie', 'Lunapark și comă', '2026-12-02', `
+<h2>Lunapark (Del Perro Pier)</h2><p><b>Roata mare</b>: bilet 50 lei. <b>Roller coaster</b>: bilet 100 lei.</p>
+<h2>Comă și spital</h2><p>Când mori intri în comă. Medicii SMURD te pot salva; altfel te trezești singur după 100 de secunde în fața Secției de Poliție. Dacă erai flămând, primești măcar 30% foame și sete.</p>`);
+
+// ───────────── EVENIMENTE ─────────────
+page('evenimente', 'craciun', 'Crăciun 2026', '2026-12-01', `
+<p>Ninge în tot orașul! În <b>Legion Square</b> e bradul de Crăciun, iar lângă el stă <b>Moș Crăciun</b>. Apasă <b>G</b> pe jos ca să iei bulgări de zăpadă.</p>
+<h2>🎁 Cadoul zilei (nou)</h2><p>O dată pe zi, din meniul lui Moș Crăciun, primești <b>1.000–5.000 lei</b> și 2–5 covrigi. Se resetează la miezul nopții.</p>
+<h2>🛷 Sania lui Moș Crăciun (nou)</h2>
+<p>O dată pe oră, sania zboară deasupra orașului cu Moș Crăciun și 4 reni, timp de ~10 minute. Pe hartă e un punct roșu; scrie <code>/undesanie</code> pentru GPS.</p>
+<p>Pe drum aruncă <b>10 cadouri</b> în locuri publice (Legion Square, secția de poliție, spital, Vinewood, cazinou, Grove, aeroport, Del Perro...). Primul care ajunge apasă E: <b>1.000–4.000 lei</b> și 1–2 covrigi. Maxim 3 cadouri pe zbor de jucător.</p>
+<h2>Questuri pentru covrigi</h2>
+<ul><li><b>Porcu':</b> o ajuți pe bunica să taie porcul. 4–7 covrigi, o dată la 40 de minute.</li><li><b>Colinda:</b> colinzi la 10 case din Grove Street / Davis. La fiecare casă primești 0–2 covrigi; o dată la 30 de minute.</li></ul>
+<h2>Magazinul de covrigi</h2>
+<div class="scroll"><table><tr><th>Covrigi</th><th class="n">Primești</th></tr><tr><td>8</td><td class="n">5.000 lei</td></tr><tr><td>20</td><td class="n">15.000 lei</td></tr><tr><td>40</td><td class="n">35.000 lei</td></tr><tr><td>65</td><td class="n">60.000 lei</td></tr></table></div>`);
+
+page('evenimente', 'revelion', 'Revelion', '2026-12-02', `
+<p>În noaptea dintre ani, staff-ul pornește <b>Revelionul</b>: pe tot ecranul apare numărătoarea inversă, iar la miezul nopții începe spectacolul de artificii și urarea <b>„LA MULȚI ANI!”</b>.</p>
+<p>În parcarea cu artificii (Vinewood, lângă cazinou) poți aprinde și tu artificii cu <b>E</b>. Petrecerea ține 30 de minute după miezul nopții.</p>`);
+
+page('evenimente', 'ozn', 'Invazie OZN', '2026-12-02', `
+<p>Un eveniment pornit de staff: un <b>OZN</b> zboară pe cer, apoi se prăbușește undeva pe hartă. Se face noapte.</p>
+<ol><li>Pe hartă apare <b>zona de căutare</b> (un cerc mare).</li><li>Cauți epava: o recunoști după fum și foc. O păzesc <b>4 extratereștri</b> înarmați.</li><li>Primul care stă 8 secunde lângă epavă (E) recuperează tehnologia: <b>10.000–20.000 lei</b>.</li></ol>
+<p>Ai 20 de minute; după aceea „armata a luat OZN-ul”. Locuri posibile: Muntele Chiliad, Deșertul Grand Senora, Pădurea Paleto, Lacul Alamo, Dealurile Tongva, Canionul Raton, Great Chaparral, lângă aerodromul Sandy.</p>`);
+
+const UPDATES = [
+ {"date":"2026-12-02","page":"ghid","title":"A apărut Wiki-ul serverului","text":"Tot ce ține de server, explicat pas cu pas, cu căutare rapidă (Ctrl K)."},
+ {"date":"2026-12-01","page":"jafuri","title":"Jaf la magazin la casier","text":"Ameninți casierul cu arma ca să golească casa de marcat; poliția primește un cerc roșu pe hartă."},
+ {"date":"2026-12-01","page":"craciun","title":"Sania lui Moș Crăciun și Cadoul zilei","text":"Sania zboară o dată pe oră și aruncă 10 cadouri. Moș Crăciun dă un cadou pe zi."},
+ {"date":"2026-12-01","page":"dealership","title":"Mașini noi în Dealership","text":"Lamborghini Terzo Millennio 2017 (500.000 lei) și Rolls-Royce 103EX Vision NEXT 100 (350.000 lei)."},
+ {"date":"2026-12-01","page":"haine","title":"Categoria Haine Custom","text":"Hainele adăugate pe server au acum categoria lor în magazinul de haine."},
+ {"date":"2026-11","page":"ozn","title":"Invazie OZN","text":"Eveniment nou: găsește epava OZN-ului prăbușit și ia 10.000–20.000 lei."},
+ {"date":"2026-11","page":"hacker","title":"Job nou: Hacker","text":"Laptop GhostBook cu GhostOS: spargi bancomate, furi date, cumperi upgrade-uri."},
+ {"date":"2026-11","page":"telefon","title":"Waze în telefon","text":"Raportezi poliție, radare și accidente; primești alerte pe drum."},
+ {"date":"2026-11","page":"tuning","title":"Atelier de tuning nou","text":"Stance, vopsea curcubeu, rat look, sunet de motor și preseturi."},
+ {"date":"2026-11","page":"sala","title":"Sală și skill-uri","text":"Sala de la Muscle Beach: Forță, Rezistență, Plămâni, Tragere."},
+ {"date":"2026-11","page":"paparazzi","title":"Job nou: Paparazzi","text":"Fotografiezi vedetele orașului și vinzi pozele la Weazel News."},
+ {"date":"2026-11","page":"mafii","title":"Sindicat și mafii","text":"Sediul Sindicatului la casa lui Michael; mafii cu grade, salarii și meniu în K."},
+ {"date":"2026-11","page":"cayo","title":"Plantația de pe Cayo Perico","text":"Elicopter de la aeroport, ATV, semințe și cules de pe insulă."},
+ {"date":"2026-11","page":"telefon","title":"Nexus Match","text":"Aplicație de dating în telefon."},
+ {"date":"2026-11","page":"revelion","title":"Revelion","text":"Numărătoare inversă pe tot serverul și artificii la miezul nopții."}
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONTHS = ['ian.','feb.','mar.','apr.','mai','iun.','iul.','aug.','sept.','oct.','nov.','dec.'];
+const fdate = d => { if (!d) return ''; const [y,m,dd] = d.split('-').map(Number); return dd ? `${dd} ${MONTHS[m-1]} ${y}` : `${['Ianuarie','Februarie','Martie','Aprilie','Mai','Iunie','Iulie','August','Septembrie','Octombrie','Noiembrie','Decembrie'][m-1]} ${y}`; };
+const ago = d => { const [y,m,dd] = d.split('-').map(Number); if (!dd) return 'Actualizată în ' + fdate(d).toLowerCase(); const days = Math.floor((Date.now() - new Date(y, m-1, dd)) / 864e5); return days <= 0 ? 'Actualizată azi' : days === 1 ? 'Actualizată ieri' : days < 30 ? `Actualizată acum ${days} zile` : 'Actualizată pe ' + fdate(d); };
+const byId = id => P.find(p => p.id === id);
+const catOf = id => CATS.find(c => c.id === id);
+let open = new Set();
+
+function side(cur){
+  const pg = byId(cur);
+  if (pg) open.add(pg.cat);
+  $('side').innerHTML = `<h4>Navigare</h4>
+    <a class="nav ${cur==='acasa'?'on':''}" href="#acasa">${ic('home')}Acasă</a>
+    <a class="nav ${cur==='actualizari'?'on':''}" href="#actualizari">${ic('news')}Actualizări</a>
+    <h4>Categorii</h4>` + CATS.map(c => `<div class="grp ${open.has(c.id)?'open':''}" data-g="${c.id}">
+      <button class="nav" data-t="${c.id}">${ic(c.icon)}${esc(c.label)}${ic('chev','ch')}</button>
+      <div class="sub">${P.filter(p => p.cat === c.id).map(p => `<a href="#${p.id}" class="${p.id===cur?'on':''}">${esc(p.title)}</a>`).join('')}</div></div>`).join('');
+}
+
+function skyline(){
+  let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  let b = '', w = '', x = 0;
+  while (x < 1600){ const bw = 50 + r()*90, bh = 120 + r()*260; b += `<rect x="${x}" y="${600-bh}" width="${bw}" height="${bh}" fill="${r()>.5?'#0b1634':'#091229'}"/>`;
+    for (let yy = 600-bh+14; yy < 590; yy += 18) for (let xx = x+8; xx < x+bw-10; xx += 14) if (r() > .72) w += `<rect x="${xx.toFixed(0)}" y="${yy.toFixed(0)}" width="6" height="8" fill="${r()>.35?'#f5c04a':'#7fb2ff'}" opacity="${(.35+r()*.6).toFixed(2)}"/>`;
+    x += bw + 4 + r()*10; }
+  let st = ''; for (let i = 0; i < 70; i++) st += `<circle cx="${(r()*1600).toFixed(0)}" cy="${(r()*300).toFixed(0)}" r="${(r()*1.4+.3).toFixed(1)}" fill="#fff" opacity="${(.3+r()*.6).toFixed(2)}"/>`;
+  return `<svg class="sky" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="bm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3d8bff" stop-opacity=".55"/><stop offset="1" stop-color="#3d8bff" stop-opacity="0"/></linearGradient><radialGradient id="vg"><stop offset="0" stop-color="#050916" stop-opacity=".88"/><stop offset=".6" stop-color="#050916" stop-opacity=".6"/><stop offset="1" stop-color="#050916" stop-opacity="0"/></radialGradient><radialGradient id="gl"><stop offset="0" stop-color="#3d8bff" stop-opacity=".35"/><stop offset="1" stop-color="#3d8bff" stop-opacity="0"/></radialGradient></defs>${st}
+    <polygon class="beam" style="--o:260px 600px" points="250,600 270,600 520,0 420,0" fill="url(#bm)"/><polygon class="beam" style="--o:1340px 600px" points="1330,600 1350,600 1180,0 1080,0" fill="url(#bm)"/>
+    <ellipse cx="800" cy="250" rx="520" ry="230" fill="url(#gl)"/><g opacity=".55">${b}</g>${w}<ellipse cx="800" cy="390" rx="520" ry="200" fill="url(#vg)"/><rect y="560" width="1600" height="40" fill="#060a16"/></svg>`;
+}
+
+function home(){
+  const ups = UPDATES.slice(0, 6).map(u => { const p = byId(u.page); const c = p ? catOf(p.cat) : null;
+    return `<a class="up" href="#${u.page}"><div class="ic">${ic(c ? c.icon : 'news')}</div><div><small>${esc(c ? c.label : 'General')}</small><b>${esc(u.title)}</b><span>${esc(ago(u.date))}</span></div></a>`; }).join('');
+  return `<section class="hero">${skyline()}<div class="hin"><img src="${LOGO}" alt="Nexus România RP">
+    <h1><span>Nexus România RP</span>Server <b>Wiki</b></h1>
+    <p>Joburi, facțiuni, mașini, evenimente și tot ce ține de oraș, explicate pas cu pas.</p>
+    <div class="cta"><a class="btn pri" href="#ghid">Începe aici →</a><button class="btn" data-search>Caută <span class="kbd">Ctrl K</span></button></div>
+    <div class="stats">${P.length} pagini · ${CATS.length} categorii · ${UPDATES.length} actualizări</div></div></section>
+    <section class="band"><h2>Ultimele actualizări<a class="more" href="#actualizari">Vezi toate →</a></h2><div class="ups">${ups}</div></section>
+    <section class="band"><h2>Categorii</h2><div class="cats">${CATS.map(c => { const f = P.find(p => p.cat === c.id);
+      return `<a class="cat" href="#${f ? f.id : 'acasa'}">${ic(c.icon)}<b>${esc(c.label)}</b><span>${esc(c.desc)} · ${P.filter(p => p.cat === c.id).length} pagini</span></a>`; }).join('')}</div></section>`;
+}
+
+function updates(){
+  return `<article class="doc"><div class="crumb"><a href="#acasa">Acasă</a> / Actualizări</div><h1>Actualizări</h1><div class="meta">Tot ce s-a adăugat pe server, cele mai noi primele.</div>
+    <ul class="tl">${UPDATES.map(u => `<li><time>${esc(fdate(u.date))}</time><div><a href="#${u.page}"><b>${esc(u.title)}</b></a><span style="color:var(--mut)">${esc(u.text)}</span></div></li>`).join('')}</ul></article>`;
+}
+
+function doc(p){
+  const list = P.filter(x => x.cat === p.cat), i = list.indexOf(p), prev = list[i-1], next = list[i+1], c = catOf(p.cat);
+  return `<article class="doc"><div class="crumb"><a href="#acasa">Acasă</a> / ${esc(c.label)}</div><h1>${esc(p.title)}</h1><div class="meta">${esc(ago(p.updated))}</div>${p.html}
+    <div class="pager">${prev ? `<a href="#${prev.id}"><small>← Înapoi</small>${esc(prev.title)}</a>` : ''}${next ? `<a href="#${next.id}"><small>Următoarea →</small>${esc(next.title)}</a>` : ''}</div></article>`;
+}
+
+function route(){
+  const id = (location.hash || '#acasa').slice(1);
+  const p = byId(id);
+  $('main').innerHTML = (id === 'actualizari' ? updates() : p ? doc(p) : home()) + `<div class="foot">Nexus România RP · Wiki oficial al serverului · Informațiile se actualizează odată cu serverul.</div>`;
+  side(p ? id : id === 'actualizari' ? 'actualizari' : 'acasa');
+  document.title = p ? p.title + ' · Nexus Wiki' : 'Nexus România Wiki';
+  $('side').classList.remove('on'); $('shade').classList.remove('on');
+  window.scrollTo(0, 0);
+}
+
+// cautare
+const IDX = P.map(p => ({ p, t: (p.title + ' ' + p.html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ') }));
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+IDX.forEach(x => x.n = norm(x.t));
+let sel = 0, hits = [];
+function search(){
+  const q = norm($('q').value.trim());
+  if (!q){ hits = P.slice(0, 8).map(p => ({ p, snip: catOf(p.cat).label })); }
+  else { const words = q.split(' ').filter(Boolean);
+    hits = IDX.filter(x => words.every(w => x.n.includes(w))).map(x => { const at = x.n.indexOf(words[0]); const a = Math.max(0, at - 40);
+      const raw = x.t.slice(a, at + 80); return { p: x.p, score: norm(x.p.title).includes(words[0]) ? 0 : 1, snip: (a ? '…' : '') + raw + '…' }; })
+      .sort((a, b) => a.score - b.score).slice(0, 12); }
+  sel = 0;
+  $('res').innerHTML = hits.length ? hits.map((h, i) => `<a href="#${h.p.id}" class="${i===0?'sel':''}"><b>${esc(h.p.title)}</b><small>${esc(h.snip)}</small></a>`).join('') : '<div class="empty">Nimic găsit. Încearcă alt cuvânt.</div>';
+}
+const openS = () => { $('sov').classList.add('on'); $('q').value = ''; search(); setTimeout(() => $('q').focus(), 10); };
+const closeS = () => $('sov').classList.remove('on');
+$('sbtn').onclick = openS;
+$('q').oninput = search;
+$('sov').onclick = e => { if (e.target === $('sov') || e.target.closest('a')) closeS(); };
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); openS(); }
+  if (!$('sov').classList.contains('on')) return;
+  if (e.key === 'Escape') closeS();
+  const as = [...$('res').querySelectorAll('a')]; if (!as.length) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + as.length) % as.length; as.forEach((a, i) => a.classList.toggle('sel', i === sel)); as[sel].scrollIntoView({ block:'nearest' }); }
+  if (e.key === 'Enter'){ location.hash = as[sel].getAttribute('href'); closeS(); }
+});
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-search]')) openS();
+  const t = e.target.closest('[data-t]'); if (t){ const g = t.dataset.t; open.has(g) ? open.delete(g) : open.add(g); t.parentElement.classList.toggle('open'); }
+});
+$('menu').onclick = () => { $('side').classList.toggle('on'); $('shade').classList.toggle('on'); };
+$('shade').onclick = () => { $('side').classList.remove('on'); $('shade').classList.remove('on'); };
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
